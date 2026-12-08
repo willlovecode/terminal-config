@@ -26,8 +26,8 @@ if [ -x "$_starship" ]; then
     # A starship that is blocked (e.g. by antivirus) prints nothing: keep no cache then,
     # so the plain prompt stays and the next start tries again.
     "$_starship" init bash --print-full-init 2>/dev/null | sed \
-      -e 's|"$(starship_preexec_ps0)"|${EPOCHREALTIME/./}/1000|' \
-      -e 's|\$([^()]*starship\.exe time)|$(( ${EPOCHREALTIME/./} / 1000 ))|' \
+      -e 's|"$(starship_preexec_ps0)"|${EPOCHREALTIME/[.,]/}/1000|' \
+      -e 's|\$([^()]*starship\.exe time)|$(( ${EPOCHREALTIME/[.,]/} / 1000 ))|' \
       -e 's|for job in \$(jobs -p);.*|:|' \
       -e 's|^PS2=.*|PS2="\\[\\e[90m\\]∙\\[\\e[0m\\] "|' >"$_init.new"
     if [ -s "$_init.new" ]; then mv -f "$_init.new" "$_init"; else rm -f "$_init.new" "$_init"; fi
