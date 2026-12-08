@@ -1,0 +1,3 @@
+# LF everywhere: bash fails on CRLF lines ($'\r': command not found), and a checkout
+# with core.autocrlf=true on a Windows machine would otherwise convert them.
+* text=auto eol=lf

@@ -1,0 +1,3 @@
+# Home-only parts belong in the private workspace repo (terminal-home/), never here.
+*.home
+*.home.json
